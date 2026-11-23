@@ -81,7 +81,7 @@
 
 然后是一些不一定对的小道消息：腾讯面试会让面试者做一个心理调查问卷，这个还蛮重要的；字节有严重的脏面评；华为和 pdd 大模型只能用公司自己部署的； pdd 强度很高；从 pdd 离职可能会有竞业协议······（欢迎补充！）
 
-最后分享一下我们学校的本科 CS 就业群： 927669871 （需实名）和转码交流群： 931621912 。两篇 hoa 上的博客，一篇和实习有关：[一场非通过性测试？](https://hoa.moe/blog/summer-intern)，一篇和最终就业有关：[不转码的普通自动化学生能拿多少钱](https://hoa.moe/blog/how-much-money-can-students-make-without-being-a-coder)。三篇比较有名的和找工作相关的博客，一篇是讲怎么谈薪资的（~~用的上的时候很有用~~）： [Ten Rules for Negotiating a Job Offer](https://haseebq.com/my-ten-rules-for-negotiating-a-job-offer/) ，一篇讲的是一个机器学习博士怎么通过面试的： [ML Job Interviews: The Ultimate Guide](https://silviasapora.github.io/blog/ml-interviews.html) ，一篇讲的是怎么求职（节奏把控、自我提升和掌握“信息差”等）： [Notes on the Industry Job Search](https://alisawuffles.github.io/blog/job-search/) 。
+最后分享一下我们学校的本科 CS 就业群： [924052551](https://qm.qq.com/q/rc9uG0hK5q) （需实名）和转码交流群： 931621912 。两篇 hoa 上的博客，一篇和实习有关：[一场非通过性测试？](https://hoa.moe/blog/summer-intern)，一篇和最终就业有关：[不转码的普通自动化学生能拿多少钱](https://hoa.moe/blog/how-much-money-can-students-make-without-being-a-coder)。三篇比较有名的和找工作相关的博客，一篇是讲怎么谈薪资的（~~用的上的时候很有用~~）： [Ten Rules for Negotiating a Job Offer](https://haseebq.com/my-ten-rules-for-negotiating-a-job-offer/) ，一篇讲的是一个机器学习博士怎么通过面试的： [ML Job Interviews: The Ultimate Guide](https://silviasapora.github.io/blog/ml-interviews.html) ，一篇讲的是怎么求职（节奏把控、自我提升和掌握“信息差”等）： [Notes on the Industry Job Search](https://alisawuffles.github.io/blog/job-search/) 。
 
 ## 未完待续······
 
