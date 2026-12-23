@@ -27,7 +27,7 @@
 - [AI 时代下回看以前的工作模式](https://speechlesspanda.github.io/2026/07/21/AI%20%E6%97%B6%E4%BB%A3%E4%B8%8B%E5%9B%9E%E7%9C%8B%E4%BB%A5%E5%89%8D%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%A8%A1%E5%BC%8F/index.md)
 - [代码品味≈设计模式？](https://speechlesspanda.github.io/2026/07/05/%E4%BB%A3%E7%A0%81%E5%93%81%E5%91%B3%E2%89%88%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%EF%BC%9F/index.md)
 - [代码品味与架构设计](https://speechlesspanda.github.io/2026/06/06/%E4%BB%A3%E7%A0%81%E5%93%81%E5%91%B3%E4%B8%8E%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/index.md)
-- [项目收藏](https://speechlesspanda.github.io/2026/06/06/%E9%A1%B9%E7%9B%AE%E6%94%B6%E8%97%8F/index.md): 这篇博客是由 AI 编写，但里面的项目是由我自己 github 上 star 的仓库。后续会持续更新。 本次新增： dsh-superagent 、 OpenVaala 、 Anti-Defensive Writing 、 dsh-our-free-model 、 Oleafly 、 Fly Island 、 MyGo 、 Craft Anything 、 gpu-unlock-ada 。 收集…
+- [项目收藏](https://speechlesspanda.github.io/2026/06/06/%E9%A1%B9%E7%9B%AE%E6%94%B6%E8%97%8F/index.md): 这篇博客是由 AI 编写，但里面的项目是由我自己 github 上 star 的仓库。后续会持续更新。 本次新增： FreeHand 、 Tern 、 Anti-Defensive Writing Skill 、 Humanizer 、 Humanizer-zh 、 i-have-adhd 、 Cursor Plugins 、 mcpfs 、 Elephant-Goldfish Model 、…
 - [我的苦难定理](https://speechlesspanda.github.io/2026/05/12/%E6%88%91%E7%9A%84%E8%8B%A6%E9%9A%BE%E5%AE%9A%E7%90%86/index.md)
 
 ## 博客系列
