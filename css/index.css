@@ -2384,6 +2384,482 @@ figure.highlight pre .javascript .function {
     filter: alpha(opacity=60);
   }
 }
+::highlight(panda-annotation) {
+  background-color: color-mix(in srgb, var(--theme-color, #49b1f5) 14%, transparent);
+  text-decoration: underline dotted color-mix(in srgb, var(--theme-color, #49b1f5) 76%, transparent);
+}
+::highlight(panda-annotation-active) {
+  background-color: color-mix(in srgb, var(--theme-color, #49b1f5) 30%, transparent);
+  text-decoration: underline color-mix(in srgb, var(--theme-color, #49b1f5) 82%, transparent);
+}
+.panda-annotation-ui {
+  --annotation-accent: var(--theme-color, #49b1f5);
+  --annotation-surface: var(--card-bg);
+  --annotation-muted: color-mix(in srgb, var(--font-color) 72%, var(--annotation-surface));
+  --annotation-rule: color-mix(in srgb, var(--font-color) 13%, transparent);
+  --annotation-tint: color-mix(in srgb, var(--annotation-accent) 10%, var(--annotation-surface));
+  position: relative;
+  color: var(--font-color);
+  font-size: 0.875rem;
+}
+.panda-annotation-ui [hidden] {
+  display: none !important;
+}
+.panda-annotation-ui button:focus-visible,
+.panda-annotation-ui a:focus-visible,
+.panda-annotation-ui input:focus-visible {
+  outline: 2px solid var(--annotation-accent);
+  outline-offset: 3px;
+}
+.panda-annotation-icon {
+  -webkit-box-flex: 0;
+  -moz-box-flex: 0;
+  -o-box-flex: 0;
+  box-flex: 0;
+  -webkit-flex: none;
+  -ms-flex: none;
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.panda-annotation-overview {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: box;
+  display: flex;
+  -webkit-box-lines: multiple;
+  -moz-box-lines: multiple;
+  -o-box-lines: multiple;
+  -webkit-flex-wrap: wrap;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-align: center;
+  -moz-box-align: center;
+  -o-box-align: center;
+  -ms-flex-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-column-gap: 0.65rem;
+  -moz-column-gap: 0.65rem;
+  column-gap: 0.65rem;
+  clear: both;
+  padding-top: 0.25rem;
+  color: var(--annotation-muted);
+}
+.panda-annotation-summary,
+.panda-annotation-link,
+.panda-annotation-selection,
+.panda-annotation-close,
+.panda-annotation-count {
+  display: -webkit-inline-box;
+  display: -moz-inline-box;
+  display: -webkit-inline-flex;
+  display: -ms-inline-flexbox;
+  display: inline-box;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -moz-box-align: center;
+  -o-box-align: center;
+  -ms-flex-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -moz-box-pack: center;
+  -o-box-pack: center;
+  -ms-flex-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  gap: 0.35em;
+  color: inherit;
+}
+.panda-annotation-summary {
+  border-radius: 0.35rem;
+  padding: 0.18rem 0.3rem;
+  margin-inline-start: -0.3rem;
+  color: var(--annotation-muted);
+}
+.panda-annotation-summary:hover {
+  color: var(--annotation-accent);
+  background: var(--annotation-tint);
+}
+.panda-annotation-selection {
+  position: fixed;
+  z-index: 110;
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--annotation-rule);
+  color: var(--font-color);
+  background: var(--annotation-surface);
+  -webkit-box-shadow: 0 0.25rem 1.15rem rgba(0,0,0,0.15);
+  box-shadow: 0 0.25rem 1.15rem rgba(0,0,0,0.15);
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+.panda-annotation-selection .panda-annotation-icon {
+  color: var(--annotation-accent);
+}
+.panda-annotation-selection:hover {
+  background: var(--annotation-tint);
+}
+.panda-annotation-marks {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0;
+  pointer-events: none;
+}
+.panda-annotation-mark {
+  position: absolute;
+  inset-inline-start: -1.4rem;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.35rem;
+  color: var(--annotation-muted);
+  border-radius: 0.35rem;
+  pointer-events: auto;
+}
+.panda-annotation-mark:hover,
+.panda-annotation-mark:focus-visible {
+  color: var(--annotation-accent);
+  background: var(--annotation-tint);
+}
+dialog.panda-annotation-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  width: 48vw;
+  height: 100dvh;
+  max-width: 29rem;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--annotation-surface);
+  border: 0;
+  border-inline-start: 1px solid var(--annotation-rule);
+  border-radius: 1.25rem 0 0 1.25rem;
+  -webkit-box-shadow: -1rem 0 3rem rgba(0,0,0,0.18);
+  box-shadow: -1rem 0 3rem rgba(0,0,0,0.18);
+}
+dialog.panda-annotation-panel[open] {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: box;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -moz-box-orient: vertical;
+  -o-box-orient: vertical;
+  -webkit-flex-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-animation: panda-annotation-appear 0.18s ease-out both;
+  -moz-animation: panda-annotation-appear 0.18s ease-out both;
+  -o-animation: panda-annotation-appear 0.18s ease-out both;
+  -ms-animation: panda-annotation-appear 0.18s ease-out both;
+  animation: panda-annotation-appear 0.18s ease-out both;
+}
+dialog.panda-annotation-panel::backdrop {
+  background: rgba(8,13,22,0.3);
+}
+.panda-annotation-header {
+  -webkit-box-flex: 0;
+  -moz-box-flex: 0;
+  -o-box-flex: 0;
+  box-flex: 0;
+  -webkit-flex: none;
+  -ms-flex: none;
+  flex: none;
+  display: -webkit-box;
+  display: -moz-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: box;
+  display: flex;
+  -webkit-box-align: center;
+  -moz-box-align: center;
+  -o-box-align: center;
+  -ms-flex-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -moz-box-pack: justify;
+  -o-box-pack: justify;
+  -ms-flex-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.3rem 0.55rem;
+}
+.panda-annotation-header h2 {
+  margin: 0;
+  color: var(--font-color);
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.panda-annotation-close {
+  width: 2rem;
+  height: 2rem;
+  -webkit-box-flex: 0;
+  -moz-box-flex: 0;
+  -o-box-flex: 0;
+  box-flex: 0;
+  -webkit-flex: none;
+  -ms-flex: none;
+  flex: none;
+  border-radius: 50%;
+  color: var(--annotation-muted);
+}
+.panda-annotation-close:hover {
+  color: var(--font-color);
+  background: var(--annotation-tint);
+}
+.panda-annotation-content {
+  -webkit-box-flex: 1;
+  -moz-box-flex: 1;
+  -o-box-flex: 1;
+  box-flex: 1;
+  -webkit-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  padding: 0 1.3rem;
+  padding-bottom: max(1.2rem, env(safe-area-inset-bottom));
+  overflow-wrap: anywhere;
+}
+.panda-annotation-intro {
+  padding-bottom: 0.72rem;
+  margin-bottom: 0.65rem;
+  border-bottom: 1px solid var(--annotation-rule);
+}
+.panda-annotation-quote {
+  margin: 0.1rem 0 0.6rem;
+  padding: 0.15rem 0 0.15rem 0.75rem;
+  border: 0;
+  border-inline-start: 2px solid var(--annotation-accent);
+  background: none;
+  color: var(--font-color);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.panda-annotation-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.panda-annotation-list li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--annotation-rule);
+}
+.panda-annotation-quote-link {
+  display: block;
+  width: 100%;
+  padding: 0.15rem 0.65rem;
+  border-inline-start: 2px solid var(--annotation-rule);
+  color: var(--font-color);
+  font-size: inherit;
+  line-height: 1.5;
+  text-align: start;
+}
+.panda-annotation-quote-link:hover {
+  border-color: var(--annotation-accent);
+  background: var(--annotation-tint);
+}
+.panda-annotation-list-meta,
+.panda-annotation-actions {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: box;
+  display: flex;
+  -webkit-box-lines: multiple;
+  -moz-box-lines: multiple;
+  -o-box-lines: multiple;
+  -webkit-flex-wrap: wrap;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-align: center;
+  -moz-box-align: center;
+  -o-box-align: center;
+  -ms-flex-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+}
+.panda-annotation-list-meta {
+  margin-top: 0.35rem;
+}
+.panda-annotation-list-meta,
+.panda-annotation-muted,
+.panda-annotation-feedback {
+  color: var(--annotation-muted);
+  font-size: 0.78rem;
+}
+.panda-annotation-link {
+  border: 1px solid var(--annotation-rule);
+  border-radius: 0.45rem;
+  padding: 0.12rem 0.48rem;
+  color: var(--annotation-muted);
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+.panda-annotation-link:hover {
+  color: var(--annotation-accent);
+  background: var(--annotation-tint);
+}
+.panda-annotation-actions:empty,
+.panda-annotation-muted:empty,
+.panda-annotation-feedback:empty {
+  display: none;
+}
+.panda-annotation-muted,
+.panda-annotation-feedback {
+  margin: 0.45rem 0 0;
+}
+.panda-annotation-frame {
+  display: block;
+  width: 100%;
+  min-height: 10rem;
+  border: 0;
+  color-scheme: light dark;
+}
+.panda-annotation-share {
+  max-width: 100%;
+}
+@media (max-width: 768px) {
+  dialog.panda-annotation-panel {
+    inset: auto 0 0;
+    width: 100%;
+    height: 75dvh;
+    max-width: none;
+    max-height: 39rem;
+    border-inline-start: none;
+    border-top: 1px solid var(--annotation-rule);
+    border-radius: 1.25rem 1.25rem 0 0;
+  }
+  .panda-annotation-header {
+    padding-inline: 1rem;
+  }
+  .panda-annotation-content {
+    padding-inline: 1rem;
+  }
+  .panda-annotation-mark {
+    inset-inline-start: -1.05rem;
+    width: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.panda-annotation-panel[open] {
+    -webkit-animation: none;
+    -moz-animation: none;
+    -o-animation: none;
+    -ms-animation: none;
+    animation: none;
+  }
+}
+@-moz-keyframes panda-annotation-appear {
+  from {
+    opacity: 0;
+    -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
+    filter: alpha(opacity=0);
+    -webkit-transform: translateX(0.75rem);
+    -moz-transform: translateX(0.75rem);
+    -o-transform: translateX(0.75rem);
+    -ms-transform: translateX(0.75rem);
+    transform: translateX(0.75rem);
+  }
+  to {
+    opacity: 1;
+    -ms-filter: none;
+    filter: none;
+    -webkit-transform: translateX(0);
+    -moz-transform: translateX(0);
+    -o-transform: translateX(0);
+    -ms-transform: translateX(0);
+    transform: translateX(0);
+  }
+}
+@-webkit-keyframes panda-annotation-appear {
+  from {
+    opacity: 0;
+    -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
+    filter: alpha(opacity=0);
+    -webkit-transform: translateX(0.75rem);
+    -moz-transform: translateX(0.75rem);
+    -o-transform: translateX(0.75rem);
+    -ms-transform: translateX(0.75rem);
+    transform: translateX(0.75rem);
+  }
+  to {
+    opacity: 1;
+    -ms-filter: none;
+    filter: none;
+    -webkit-transform: translateX(0);
+    -moz-transform: translateX(0);
+    -o-transform: translateX(0);
+    -ms-transform: translateX(0);
+    transform: translateX(0);
+  }
+}
+@-o-keyframes panda-annotation-appear {
+  from {
+    opacity: 0;
+    -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
+    filter: alpha(opacity=0);
+    -webkit-transform: translateX(0.75rem);
+    -moz-transform: translateX(0.75rem);
+    -o-transform: translateX(0.75rem);
+    -ms-transform: translateX(0.75rem);
+    transform: translateX(0.75rem);
+  }
+  to {
+    opacity: 1;
+    -ms-filter: none;
+    filter: none;
+    -webkit-transform: translateX(0);
+    -moz-transform: translateX(0);
+    -o-transform: translateX(0);
+    -ms-transform: translateX(0);
+    transform: translateX(0);
+  }
+}
+@keyframes panda-annotation-appear {
+  from {
+    opacity: 0;
+    -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
+    filter: alpha(opacity=0);
+    -webkit-transform: translateX(0.75rem);
+    -moz-transform: translateX(0.75rem);
+    -o-transform: translateX(0.75rem);
+    -ms-transform: translateX(0.75rem);
+    transform: translateX(0.75rem);
+  }
+  to {
+    opacity: 1;
+    -ms-filter: none;
+    filter: none;
+    -webkit-transform: translateX(0);
+    -moz-transform: translateX(0);
+    -o-transform: translateX(0);
+    -ms-transform: translateX(0);
+    transform: translateX(0);
+  }
+}
 .article-sort {
   margin-left: 10px;
   padding-left: 20px;

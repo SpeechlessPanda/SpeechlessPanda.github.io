@@ -6,21 +6,21 @@ name: Giscus Comment Email Notify
 # 两者字段不同(comment.* vs discussion.*),下面用 github.event_name 三元表达式分流取值。
 # 仅在发布仓 SpeechlessPanda.github.io 运行(Discussions 与 SMTP secrets 都在此仓)。
 #
-# 收到评论后还会触发源仓(blog-s-code)重建,刷新 commentCount,让评论区自动展开。
+# 新评论和批注变动触发源仓 (blog-s-code) 重建，刷新普通评论计数和正文批注索引。
 
 on:
   workflow_dispatch:
   discussion:
-    types:
-      - created
+    types: [created, edited, deleted, transferred, category_changed, locked, unlocked]
   discussion_comment:
-    types:
-      - created
+    types: [created, edited, deleted]
 
 jobs:
   send-email:
     runs-on: ubuntu-latest
-    if: github.repository == 'SpeechlessPanda/SpeechlessPanda.github.io'
+    if: >-
+      github.repository == 'SpeechlessPanda/SpeechlessPanda.github.io' &&
+      (github.event_name == 'workflow_dispatch' || github.event.action == 'created')
     permissions:
       contents: read
     steps:
@@ -58,13 +58,17 @@ jobs:
             <p>Repository: ${{ github.repository }}</p>
 
   trigger-rebuild:
-    # 收到新评论/新讨论时,触发源仓重新构建,刷新 memos 等页的 commentCount,
-    # 让对应碎碎念/文章的评论区自动展开。需要发布仓 secret SOURCE_DEPLOY_PAT
-    # (对源仓 SpeechlessPanda/blog-s-code 有 Actions:write 的 classic PAT,
-    #  或 fine-grained PAT 授予 Actions 读写权限)。
-    # 未配置则仅告警跳过,不影响邮件发送,评论区将在下次推送时刷新。
+    # 分类迁移与转移用全量重建：只看当前分类会漏掉移出的批注。
+    # SOURCE_DEPLOY_PAT 的 fine-grained 权限在源仓设为 Contents: write。
+    # 未配置时仅告警，评论计数和批注索引在下次成功构建时刷新。
     runs-on: ubuntu-latest
-    if: github.repository == 'SpeechlessPanda/SpeechlessPanda.github.io'
+    if: >-
+      github.repository == 'SpeechlessPanda/SpeechlessPanda.github.io' &&
+      (github.event_name == 'workflow_dispatch' ||
+       github.event.action == 'created' ||
+       github.event.action == 'category_changed' ||
+       github.event.action == 'transferred' ||
+       github.event.discussion.category.node_id == 'DIC_kwDORZHPlc4DOkAA')
     permissions:
       contents: read
     steps:
