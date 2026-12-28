@@ -21,10 +21,11 @@
 ### 💬 评论与互动
 
 - **Giscus 评论**：基于 GitHub Discussions，支持 Reactions、多语言、暗色模式联动
+- **正文划线批注**：在文章或系列章节选中文字，点击「批注」，通过 GitHub 登录后发表评论。支持跨段长选区和分享深链；回读时高亮完整选区。评论区开头的「本文有 N 条批注」可打开列表。批注使用发布仓的 [Annotations 分类](https://github.com/SpeechlessPanda/SpeechlessPanda.github.io/discussions/categories/annotations)，不混入文章底部评论或碎碎念。所选文字的摘录和评论在 GitHub 公开，新增或删除的批注在站点重新构建并上线后同步给其他访客。
 - **碎碎念每条可独立评论**：同页多条评论区用独立 iframe 直嵌 giscus `/widget`（绕过 client.js 单例），每条对应一个 Giscus discussion；登录态写入 localStorage（`giscus-session`，与官方 client.js 格式一致），iframe 回传 session 失效错误时自动清除并按未登录态重载，避免过期 session 触发 `oauth/token` 400 导致整条评论区空白；giscus.app 被广告拦截/跟踪防护屏蔽时，每条评论区常驻"在新标签页打开评论 ↗"一键出口
-- **评论邮件通知**：`comment-email-notify.yml` 监听 `discussion`（首评/新建讨论）与 `discussion_comment`（后续回复），有评论即通过 QQ SMTP 自动发邮件通知作者（在发布仓运行）
+- **评论邮件通知**：发布仓的 `comment-email-notify.yml` 在创建讨论或评论时通过 QQ SMTP 通知作者；编辑、删除和锁定等变更不发送新评论邮件。
 - **部署邮件通知**：`deploy-notify.yml` 在发布仓由 `push` 事件触发，每次部署落地后经 QQ SMTP 发一封结果邮件（主题 `[博客部署成功] <短sha>`）。这是 GitHub 于 2026-10-15 下线「仓库 push 原生邮件通知」后的替代方案——此前收到的 `[SpeechlessPanda.github.io] xxx: deploy: ...` 邮件来自 `github-actions[bot]<noreply@github.com>`，属该原生功能，现已不再由GitHub 发送
-- **评论触发重建**：新评论到达时，`comment-email-notify.yml` 还会向源仓派发 `repository_dispatch`（`rebuild-on-comment`），`deploy-from-source.yml` 监听该事件自动重建，刷新碎碎念/文章的 `commentCount`，让有评论的碎碎念评论区自动展开（否则要等下次推送）。需在发布仓配置 `SOURCE_DEPLOY_PAT`（对源仓有 Actions:write 权限的 PAT）；未配置则跳过，不影响邮件通知
+- **评论触发重建**：新增讨论或评论、编辑或删除批注、讨论锁定状态变化及分类迁移，均通过现有的 `rebuild-on-comment` 事件触发源仓重建，更新批注索引和评论计数。发布仓的 `SOURCE_DEPLOY_PAT` 若使用细粒度令牌，须对源仓授予 `Contents: write`；未配置时跳过自动重建，不影响邮件通知。
 
 ### 📊 统计与分析
 
@@ -76,9 +77,9 @@
 | 类别 | 技术 | 说明 |
 |------|------|------|
 | 框架 | [Hexo](https://hexo.io/) 8.1.2 | 静态博客框架 |
-| 主题 | [Panda](https://github.com/SpeechlessPanda/hexo-theme-panda) 1.1.2 | 本站自建主题（npm 依赖 `hexo-theme-panda`），基于 Butterfly 5.7.0 二次开发(Apache-2.0) |
+| 主题 | [Panda](https://github.com/SpeechlessPanda/hexo-theme-panda/releases/tag/1.3.0) 1.3.0 | 本站自建主题（npm 依赖 `hexo-theme-panda`），基于 Butterfly 5.7.0 二次开发（Apache-2.0） |
 | 包管理 | [pnpm](https://pnpm.io/) 10 | 高效磁盘 |
-| 运行时 | Node.js 20 | CI 运行环境 |
+| 运行时 | Node.js 26 | 本地与 CI 构建环境 |
 | OG 渲染 | [@resvg/resvg-js](https://github.com/thx/resvg-js) | SVG → PNG，跨平台中文字体 |
 | 评论 | [Giscus](https://giscus.app/) | GitHub Discussions |
 | 统计 | [busuanzi](https://busuanzi.ibruce.info/) | UV/PV 计数 |
@@ -110,13 +111,11 @@ blog/
 │       └── sync_readme_to_public.js          # 把 README 同步到 public
 ├── tools/
 │   └── verify-feed.js                # atom.xml 条目身份标识校验（pnpm run verify，CI 构建后自动执行）
-├── themes/
-│   └── panda/                        # Panda 主题（碎碎念增强/博客系列/feed/OG 图/渐变等已内建为主题特性）
 ├── scaffolds/                        # 文章 / 页面模板（post / page / draft）
 ├── .github/workflows/
 │   ├── deploy-from-source.yml        # push → 自动构建并部署到发布仓(设 exclude_assets="" 把 .github/workflows 一起带过去)
 │   ├── retry-pages-deploy.yml        # 发布仓 pages 部署失败时自动重跑（同步到发布仓运行，源仓里被守卫跳过）
-│   ├── comment-email-notify.yml      # Giscus 评论(首评+回复)→ 邮件通知(在发布仓运行)
+│   ├── comment-email-notify.yml      # Giscus 新评论邮件通知与批注变动重建（在发布仓运行）
 │   ├── deploy-notify.yml             # 发布仓 push → 部署结果邮件通知(替代已下线的 GitHub 原生 push 邮件)
 │   └── search-engine-ping.yml        # 发布仓部署后 ping 搜索引擎(在发布仓运行)
 ├── docs/superpowers/                 # 设计文档与实现计划
@@ -126,11 +125,7 @@ blog/
 
 > 注:个人配置集中在站点根 `_config.panda.yml`(菜单、Giscus、头像、字体、侧栏、feed/OG 开关等);主题自带 `_config.yml` 是默认配置,含每个键的注释,不要改——升级主题会被覆盖。碎碎念增强、博客系列、Atom feed、OG 图、渐变外观、链接新标签页、fish/typst 高亮均由主题脚本提供,不在本站 scripts/ 里。系列作者指南见主题包的 `README_CN.md`。
 >
-> 主题是 npm 依赖(`package.json` 的 `hexo-theme-panda`),不在 `themes/` 目录里。升级只需改版本号:
->
-> ```bash
-> pnpm update hexo-theme-panda
-> ```
+> 主题从 npm 安装，不放在 `themes/`。升级时用 pnpm 10 更新 `package.json` 和 `pnpm-lock.yaml`，一起提交。Panda 1.3.0 已内置灯箱未加载时的降级修复；从 1.2.1 升级时已移除站点补丁及其声明，不要重新添加。
 >
 > ⚠️ Hexo **优先**加载 `themes/<主题名>`,其次才是 `node_modules/hexo-theme-<主题名>`。所以 `themes/` 下不要留 Panda 的副本,否则 npm 更新会悄悄失效(1.1.3 起构建时会打印警告)。
 
@@ -142,15 +137,15 @@ push 到 `blog-s-code` 的 `main` 分支 → GitHub Actions 自动构建 → 部
 
 **流程**（`.github/workflows/deploy-from-source.yml`）：
 1. checkout 源码（`fetch-depth: 0`）并**按 git 提交时间恢复文件 mtime**——否则所有文章的 `updated` 都等于 checkout 时间，RSS 旧文更新推送会误判刷屏
-2. setup Node 20 + pnpm 10
+2. 安装 Node.js 26 和 pnpm 10
 3. `pnpm install --frozen-lockfile`
 4. **缓存 OG 字体**（`fonts/`，key 基于 `_config.yml`）
-5. `pnpm run build`（hexo generate，自动生成碎碎念页面、OG 图、RSS、sitemap 等）
-6. `node tools/verify-feed.js` 校验 atom.xml 条目身份标识，失败即中断部署
-7. sync README + 发布仓 workflow（comment-email-notify / search-engine-ping / retry-pages-deploy）到 public
-8. push `public/`（含 `.github/workflows`，通过 `exclude_assets: ""` 不再排除）到发布仓库（peaceiris/actions-gh-pages）
+5. `pnpm run build`（生成正文批注索引、碎碎念页面、OG 图、RSS 和站点地图等）
+6. 校验 Atom 条目身份及 AI 可读产物，失败即中断部署
+7. 将 README 和发布仓工作流同步到 `public/`
+8. 推送 `public/` 到发布仓并校验 GitHub Pages 构建结果
 
-触发条件：`main` 分支 push / 手动 `workflow_dispatch` / 发布仓收到新评论时派发的 `repository_dispatch`（`rebuild-on-comment`，用于刷新 `commentCount`，详见「评论触发重建」）。
+触发条件：`main` 分支 push、手动 `workflow_dispatch`，或发布仓派发的 `repository_dispatch`（`rebuild-on-comment`）。
 
 > 发布仓的 `pages-build-deployment` 偶发平台错误 "Deployment failed, try again later." 时，`retry-pages-deploy.yml`（同步到发布仓，由 workflow_run 立即触发 + 每 15 分钟定时兜底）会自动重跑（最多 3 次，防死循环），无需人工介入。
 > 注：`comment-email-notify` / `search-engine-ping` / `retry-pages-deploy` 由 scripts/events/sync_comment_notify_workflow.js 同步到发布仓后在那里激活（均带 `if: github.repository=='SpeechlessPanda/SpeechlessPanda.github.io'` 守卫，源仓里自动跳过）。
@@ -169,6 +164,8 @@ pnpm run publish    # 清理 + 构建 + 部署（本地直接发布）
 ```
 
 > 首次 build 会自动从 GitHub 下载 LXGW WenKai 字体到 `fonts/`（约 20MB，已 gitignore，后续构建复用）。
+>
+> 本地预览和构建需要在环境中提供 `GH_DISCUSSION_TOKEN`，否则生产配置 `annotations.index_failure: fail` 会在批注索引不可用时停止构建。不要把令牌写入站点配置。
 
 ### 写新文章 / 系列
 
@@ -208,6 +205,7 @@ pnpm exec hexo new --series "大学道路入门" "第一章"    # source/_posts/
 在源码仓库 `Settings → Secrets and variables → Actions` 新增 Secret：
 - `PAGES_DEPLOY_TOKEN`：GitHub PAT（classic），至少勾选 `repo`
   （用于向发布仓库推送，并在部署后回读发布仓的 Pages 构建状态做校验）
+- `GH_DISCUSSION_TOKEN`：能读取发布仓 Discussions 的令牌，用于构建和 AI 可读产物校验。批注索引读取失败会中止部署，保留已上线版本。
 
 ### 日常更新
 
