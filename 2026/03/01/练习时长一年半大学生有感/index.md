@@ -4,7 +4,7 @@
 
 - Published: 2026-03-01
 - Author: SpeechlessPanda
-- Tags: 观点, 成长
+- Tags: 成长, 观点
 - Original page: https://speechlesspanda.github.io/2026/03/01/%E7%BB%83%E4%B9%A0%E6%97%B6%E9%95%BF%E4%B8%80%E5%B9%B4%E5%8D%8A%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%89%E6%84%9F/index.html
 - License: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 

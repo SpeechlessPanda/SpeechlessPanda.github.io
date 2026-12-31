@@ -4,7 +4,7 @@
 
 - Published: 2026-03-29
 - Author: SpeechlessPanda
-- Tags: 生活, 叙事
+- Tags: 叙事, 生活
 - Original page: https://speechlesspanda.github.io/2026/03/29/%E4%B8%80%E7%82%B9%E7%A2%8E%E7%A2%8E%E5%BF%B5/index.html
 - License: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 

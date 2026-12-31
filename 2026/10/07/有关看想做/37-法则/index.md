@@ -4,7 +4,7 @@
 
 - Published: 2026-10-07
 - Author: SpeechlessPanda
-- Tags: 方法, 成长
+- Tags: 成长, 方法
 - Original page: https://speechlesspanda.github.io/2026/10/07/%E6%9C%89%E5%85%B3%E7%9C%8B%E6%83%B3%E5%81%9A/37-%E6%B3%95%E5%88%99/index.html
 - License: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
