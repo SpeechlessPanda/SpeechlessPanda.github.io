@@ -38,6 +38,21 @@
       </tags>
   </entry>
   <entry>
+    <title>AI is coming!</title>
+    <url>/2026/08/29/AI-is-coming/</url>
+    <content><![CDATA[<p>本篇文章是最近看的部分博客、文章和视频之后有意识的整理以及产生的思考。在此也推荐一篇比尔·盖茨的博客 <a href="https://www.gatesnotes.com/home/home-page-topic/reader/a-turbulent-ai-era-and-critical-choices-to-make">The turbulent AI era is here. The choices we make now are critical.</a></p>
+<p>AI is coming! 这是一个客观事实，但还有很多很多隐藏在这个冰山之下。老生常谈的话题是， AI 会取代大家的工作。我之前的观点得到了很多渠道的印证，就是 AI 平等的踹死一切岗位。不止计算机，其他专业也是如此。在计算机专业里，有人觉得硬件和 infra 是个出路。不可否认，暂时来看，比其他方向要好。但是硬件一贯待遇不好，且最近 Anthropic 宣布推出硬件用 MCP：Model Hardware Standard（MHS），加上具身智能的迅猛发展，硬件岗位的中层也将死一大片。至于 infra ，更多是因为暂时这方面岗位会比较多，但是 AI 也已经能做到比大部分人 infra 做得好了。</p>
+<p>之前的信心，来源于以前的技术革命中，新出现的岗位会替代旧的岗位吸收人口。但现在这个迷之自信要被我亲手打破。之前的变革大多会持续几代人，并在这个过程中渐渐出现新岗位。这次的 AI 则不然，变革来的非常快，可能在变革结束之后，依然不会看到大量新岗位的出现，毕竟 AI 和机器人在体力和脑力两个方面都在挤压人类的生存空间。变革快还意味着新东西产生的很快，意味着当你面向一个新岗位做好准备的时候，可能就需要面向下一个新岗位开始准备，甚至已经落后了（真成红皇后时代了）。</p>
+<p>同时 AI 的到来会让“入门级阶梯被抽走”，因为入门的内容 AI 完全能干好，这意味着你不仅要和 AI 竞争，还要面对没有公司愿意付费让你学习的残酷现实。自学的成本更高，同时难度更大，内容更多，时间更长。这在我看来很矛盾怪诞，不进企业就无法收获企业级理解，但没有企业级理解就进不了企业，颇有点像现在简历上的项目。以前总说码农 35 岁是个危机，现在也逐渐向硬件一样越老越吃香了，天道好轮回了，十几年前只要会写代码就能入职，十几年后变成有工作经验才能有工作，<s>这很公平</s>。</p>
+<p>佩雷斯时滞指的是，一项技术从发明到彻底改变你的生活之间数十年的间隔。工业革命用了五六十年，信息技术用了二三十年，而 AI ，预测只需要 15 年（根据这个理论，我在 <a href="https://speechlesspanda.github.io/2026/07/21/AI%20%E6%97%B6%E4%BB%A3%E4%B8%8B%E5%9B%9E%E7%9C%8B%E4%BB%A5%E5%89%8D%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%A8%A1%E5%BC%8F/">AI 时代下回看以前的工作模式</a>中提到的组织架构彻底调整到来的时间应该也会被大大提前）。我不知道这意味着什么，变化来的太快了，新岗位也会这么快的出现吗，还是我目光狭隘了，那时候的人们不需要考虑有什么岗位能接纳自己，而是考虑自己想做什么？还是人人都去创新？</p>
+<p>这期没有怎么做，虽然我面临着新情况，但是我能想到的解法依旧和以前一样，归纳下来就是保持努力，保持思考。具体来说，详看我之前博客的内容（笑，我认为过时的不多，且确实没啥更好的办法了貌似）。<code>AI will either be the greatest equalizer ever invented, or the worst source of injustice.   -- Bill Gates</code> 我希望最后到来的是前者， 15 年貌似刚好在 2035 年左右，居民收入达到中等发达国家水平不会以一种大家都意想不到的方式实现吧。</p>
+]]></content>
+      <tags>
+        <tag>AI</tag>
+        <tag>观点</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>AI 时代下回看以前的工作模式</title>
     <url>/2026/07/21/AI%20%E6%97%B6%E4%BB%A3%E4%B8%8B%E5%9B%9E%E7%9C%8B%E4%BB%A5%E5%89%8D%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%A8%A1%E5%BC%8F/</url>
     <content><![CDATA[<blockquote>
@@ -73,50 +88,6 @@
       <tags>
         <tag>AI</tag>
         <tag>观点</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>AI is coming!</title>
-    <url>/2026/08/29/AI-is-coming/</url>
-    <content><![CDATA[<p>本篇文章是最近看的部分博客、文章和视频之后有意识的整理以及产生的思考。在此也推荐一篇比尔·盖茨的博客 <a href="https://www.gatesnotes.com/home/home-page-topic/reader/a-turbulent-ai-era-and-critical-choices-to-make">The turbulent AI era is here. The choices we make now are critical.</a></p>
-<p>AI is coming! 这是一个客观事实，但还有很多很多隐藏在这个冰山之下。老生常谈的话题是， AI 会取代大家的工作。我之前的观点得到了很多渠道的印证，就是 AI 平等的踹死一切岗位。不止计算机，其他专业也是如此。在计算机专业里，有人觉得硬件和 infra 是个出路。不可否认，暂时来看，比其他方向要好。但是硬件一贯待遇不好，且最近 Anthropic 宣布推出硬件用 MCP：Model Hardware Standard（MHS），加上具身智能的迅猛发展，硬件岗位的中层也将死一大片。至于 infra ，更多是因为暂时这方面岗位会比较多，但是 AI 也已经能做到比大部分人 infra 做得好了。</p>
-<p>之前的信心，来源于以前的技术革命中，新出现的岗位会替代旧的岗位吸收人口。但现在这个迷之自信要被我亲手打破。之前的变革大多会持续几代人，并在这个过程中渐渐出现新岗位。这次的 AI 则不然，变革来的非常快，可能在变革结束之后，依然不会看到大量新岗位的出现，毕竟 AI 和机器人在体力和脑力两个方面都在挤压人类的生存空间。变革快还意味着新东西产生的很快，意味着当你面向一个新岗位做好准备的时候，可能就需要面向下一个新岗位开始准备，甚至已经落后了（真成红皇后时代了）。</p>
-<p>同时 AI 的到来会让“入门级阶梯被抽走”，因为入门的内容 AI 完全能干好，这意味着你不仅要和 AI 竞争，还要面对没有公司愿意付费让你学习的残酷现实。自学的成本更高，同时难度更大，内容更多，时间更长。这在我看来很矛盾怪诞，不进企业就无法收获企业级理解，但没有企业级理解就进不了企业，颇有点像现在简历上的项目。以前总说码农 35 岁是个危机，现在也逐渐向硬件一样越老越吃香了，天道好轮回了，十几年前只要会写代码就能入职，十几年后变成有工作经验才能有工作，<s>这很公平</s>。</p>
-<p>佩雷斯时滞指的是，一项技术从发明到彻底改变你的生活之间数十年的间隔。工业革命用了五六十年，信息技术用了二三十年，而 AI ，预测只需要 15 年（根据这个理论，我在 <a href="https://speechlesspanda.github.io/2026/07/21/AI%20%E6%97%B6%E4%BB%A3%E4%B8%8B%E5%9B%9E%E7%9C%8B%E4%BB%A5%E5%89%8D%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%A8%A1%E5%BC%8F/">AI 时代下回看以前的工作模式</a>中提到的组织架构彻底调整到来的时间应该也会被大大提前）。我不知道这意味着什么，变化来的太快了，新岗位也会这么快的出现吗，还是我目光狭隘了，那时候的人们不需要考虑有什么岗位能接纳自己，而是考虑自己想做什么？还是人人都去创新？</p>
-<p>这期没有怎么做，虽然我面临着新情况，但是我能想到的解法依旧和以前一样，归纳下来就是保持努力，保持思考。具体来说，详看我之前博客的内容（笑，我认为过时的不多，且确实没啥更好的办法了貌似）。<code>AI will either be the greatest equalizer ever invented, or the worst source of injustice.   -- Bill Gates</code> 我希望最后到来的是前者， 15 年貌似刚好在 2035 年左右，居民收入达到中等发达国家水平不会以一种大家都意想不到的方式实现吧。</p>
-]]></content>
-      <tags>
-        <tag>AI</tag>
-        <tag>观点</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>hello world!</title>
-    <url>/2026/03/08/hello%20world/</url>
-    <content><![CDATA[<p>我高考专业是在知道自己不想选什么，然后在剩下的里面挑一个的情况下，选择了计算机。一开始并没有什么兴趣可言，直到我接触了很多种语言之后，反复在每种语言学习的一开始，输出一个“ hello world ”。我开始觉得技术是一件很有意思的事，甚至有一瞬间觉得是神圣的。这算是我对计算机的热情和兴趣被点燃的时刻，为了纪念这一时刻，有了这一短篇。我将在这里，用各种我学过的语言输出一遍“ hello world !”。</p>
-<p>本文并非是专业技术性博客。只要我学过，且我想，就会出现。为了读起来方便一点，下面按编程语言、标记语言和 Shell 语言分了组。由于标记语言的展示形式多样，本文统一采用正文格式，或随机一种格式。</p>
-<p>然后因为我学的语言会越来越多，所以这个短篇理论上永不完结（也有可能变成一个小长篇）。</p>
-<h2 id="编程语言">编程语言<a class="headerlink" href="#%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80" title="标题永久链接">#</a></h2>
-<figure class="highlight c"><table><tr><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;hello world!\n&quot;</span>);</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    cout &lt;&lt; <span class="string">&quot;hello world!&quot;</span> &lt;&lt; <span class="string">&quot;\n&quot;</span>;</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="built_in">print</span>(<span class="string">&quot;hello world!&quot;</span>)</span><br></pre></td></tr></table></figure>
-<figure class="highlight javascript"><table><tr><td class="code"><pre><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&quot;hello world!&quot;</span>);</span><br></pre></td></tr></table></figure>
-<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">HelloWorld</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        System.out.println(<span class="string">&quot;hello world!&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<figure class="highlight rust"><table><tr><td class="code"><pre><span class="line"><span class="keyword">fn</span> <span class="title function_">main</span>() &#123;</span><br><span class="line">    <span class="built_in">println!</span>(<span class="string">&quot;hello world!&quot;</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<h2 id="标记语言">标记语言<a class="headerlink" href="#%E6%A0%87%E8%AE%B0%E8%AF%AD%E8%A8%80" title="标题永久链接">#</a></h2>
-<figure class="highlight html"><table><tr><td class="code"><pre><span class="line"><span class="meta">&lt;!DOCTYPE <span class="keyword">html</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">html</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">head</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">title</span>&gt;</span>hello world!<span class="tag">&lt;/<span class="name">title</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">head</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">body</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">p</span>&gt;</span>hello world!<span class="tag">&lt;/<span class="name">p</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">body</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">html</span>&gt;</span></span><br></pre></td></tr></table></figure>
-<figure class="highlight latex"><table><tr><td class="code"><pre><span class="line"><span class="keyword">\documentclass</span>&#123;article&#125;</span><br><span class="line"><span class="keyword">\begin</span>&#123;document&#125;</span><br><span class="line">hello world!</span><br><span class="line"><span class="keyword">\end</span>&#123;document&#125;</span><br></pre></td></tr></table></figure>
-<figure class="highlight markdown"><table><tr><td class="code"><pre><span class="line">hello world!</span><br></pre></td></tr></table></figure>
-<figure class="highlight typst"><table><tr><td class="code"><pre><span class="line">hello world!</span><br></pre></td></tr></table></figure>
-<h2 id="shell-语言">Shell 语言<a class="headerlink" href="#shell-%E8%AF%AD%E8%A8%80" title="标题永久链接">#</a></h2>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&quot;hello world!&quot;</span></span><br></pre></td></tr></table></figure>
-<figure class="highlight cmd"><table><tr><td class="code"><pre><span class="line"><span class="built_in">echo</span> hello world!</span><br></pre></td></tr></table></figure>
-<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="built_in">Write-Host</span> <span class="string">&quot;hello world!&quot;</span></span><br></pre></td></tr></table></figure>
-<figure class="highlight fish"><table><tr><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&quot;hello world!&quot;</span></span><br></pre></td></tr></table></figure>
-]]></content>
-      <tags>
-        <tag>编程</tag>
-        <tag>知识</tag>
       </tags>
   </entry>
   <entry>
@@ -524,16 +495,32 @@
       </tags>
   </entry>
   <entry>
-    <title>《献给阿尔吉侬的花束》读后杂谈</title>
-    <url>/2026/11/16/%E3%80%8A%E7%8C%AE%E7%BB%99%E9%98%BF%E5%B0%94%E5%90%89%E4%BE%AC%E7%9A%84%E8%8A%B1%E6%9D%9F%E3%80%8B%E8%AF%BB%E5%90%8E%E6%9D%82%E8%B0%88/</url>
-    <content><![CDATA[<p>看完了《献给阿尔吉侬的花束》，剧情没有像我预想的那样发展，非常不错，不是一本俗套的小说。很多事情我们无法经历，所以只能想象。但一个人的想象终究受他本身约束，阅读能让我们跳出这个约束，看看别人的想象，甚至做到“过一下别人的生活”。这是我对阅读的看法，也是兴趣所在，不是对这本书的看法。我看书很难说有什么明显的写的出来的感想，但是我能感到他们在潜移默化的塑造我，让我更加健全，思想更加丰盈。可能我后来说的什么话和这本书无关，但却和这本书有关。正如白岩松所说，他已经忘了很多当时看的书的内容，但是他们都切切实实的塑造了他。</p>
-<p>重拾起看这些经典书籍原因也非常的值得说道。事实上我从没停止过看书，只不过上大学之后很难再接触到纸质书（实在是没钱），加上事情太多和压力也比较大，所以就算有什么空闲时间，我也不想和“深度”有关，因此看网络小说比较多。我得说，好的网络小说并不差，把书写的引人入胜同时有深度并不简单，但确实这样的小说比较难以找到，应该是有很多的，但是需要经过更长远意义上时间的检验（看评论区根本看不出来），花时间在找质量高的网络小说以及亲身去试错的体验并不美妙，甚至让我感到厌烦，确实有太多高度同质化的东西了。所以经典的价值就在这里体现出来了，凡是我能听到过名字的书，只要看一下简介判断一下我感不感兴趣，之后的阅读体验都不会太糟糕。而且他们大多都比网络小说短，不会出现什么看个十几万字发现后面质量越来越差的情况（。想到初中还是高中写过一篇议论文就是讨论经典和现代流行哪个更好，当时为了好写选的经典，且论点和刚刚的相似，当时我是否真的这么觉得我已经忘了，但是我现在确乎是这么想的。</p>
-<p>还有就是，网络小说太容易让人着迷了，容易看了就停不下来，我经常在期末考前或者干活的间隙看，然后就浪费大把时间，甚至有几次疯狂到熬夜看完。一些经典名著就没这个缺点（。加上我突然发现番茄小说能免费看不少的经典名著。我得说我承认看纸质书的体验和看电子书非常不同，条件差不多的情况下让我选我肯定会选前者。但后者太方便了，再加上大学生没那么多钱买优质纸质书，劣质的体验甚至不如电子书，所以能以看电子书的形式阅读经典名著，我还是很开心且愿意接受的。</p>
-<p>本来是想写个碎碎念的，但是后来发现想写的内容不算少，主题也高度集中，加上好久没发博客了，因此有了这篇简短的博客。</p>
+    <title>hello world!</title>
+    <url>/2026/03/08/hello%20world/</url>
+    <content><![CDATA[<p>我高考专业是在知道自己不想选什么，然后在剩下的里面挑一个的情况下，选择了计算机。一开始并没有什么兴趣可言，直到我接触了很多种语言之后，反复在每种语言学习的一开始，输出一个“ hello world ”。我开始觉得技术是一件很有意思的事，甚至有一瞬间觉得是神圣的。这算是我对计算机的热情和兴趣被点燃的时刻，为了纪念这一时刻，有了这一短篇。我将在这里，用各种我学过的语言输出一遍“ hello world !”。</p>
+<p>本文并非是专业技术性博客。只要我学过，且我想，就会出现。为了读起来方便一点，下面按编程语言、标记语言和 Shell 语言分了组。由于标记语言的展示形式多样，本文统一采用正文格式，或随机一种格式。</p>
+<p>然后因为我学的语言会越来越多，所以这个短篇理论上永不完结（也有可能变成一个小长篇）。</p>
+<h2 id="编程语言">编程语言<a class="headerlink" href="#%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80" title="标题永久链接">#</a></h2>
+<figure class="highlight c"><table><tr><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;hello world!\n&quot;</span>);</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    cout &lt;&lt; <span class="string">&quot;hello world!&quot;</span> &lt;&lt; <span class="string">&quot;\n&quot;</span>;</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="built_in">print</span>(<span class="string">&quot;hello world!&quot;</span>)</span><br></pre></td></tr></table></figure>
+<figure class="highlight javascript"><table><tr><td class="code"><pre><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&quot;hello world!&quot;</span>);</span><br></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">HelloWorld</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        System.out.println(<span class="string">&quot;hello world!&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight rust"><table><tr><td class="code"><pre><span class="line"><span class="keyword">fn</span> <span class="title function_">main</span>() &#123;</span><br><span class="line">    <span class="built_in">println!</span>(<span class="string">&quot;hello world!&quot;</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="标记语言">标记语言<a class="headerlink" href="#%E6%A0%87%E8%AE%B0%E8%AF%AD%E8%A8%80" title="标题永久链接">#</a></h2>
+<figure class="highlight html"><table><tr><td class="code"><pre><span class="line"><span class="meta">&lt;!DOCTYPE <span class="keyword">html</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">html</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">head</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">title</span>&gt;</span>hello world!<span class="tag">&lt;/<span class="name">title</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">head</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">body</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">p</span>&gt;</span>hello world!<span class="tag">&lt;/<span class="name">p</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">body</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">html</span>&gt;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight latex"><table><tr><td class="code"><pre><span class="line"><span class="keyword">\documentclass</span>&#123;article&#125;</span><br><span class="line"><span class="keyword">\begin</span>&#123;document&#125;</span><br><span class="line">hello world!</span><br><span class="line"><span class="keyword">\end</span>&#123;document&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight markdown"><table><tr><td class="code"><pre><span class="line">hello world!</span><br></pre></td></tr></table></figure>
+<figure class="highlight typst"><table><tr><td class="code"><pre><span class="line">hello world!</span><br></pre></td></tr></table></figure>
+<h2 id="shell-语言">Shell 语言<a class="headerlink" href="#shell-%E8%AF%AD%E8%A8%80" title="标题永久链接">#</a></h2>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&quot;hello world!&quot;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight cmd"><table><tr><td class="code"><pre><span class="line"><span class="built_in">echo</span> hello world!</span><br></pre></td></tr></table></figure>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="built_in">Write-Host</span> <span class="string">&quot;hello world!&quot;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight fish"><table><tr><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&quot;hello world!&quot;</span></span><br></pre></td></tr></table></figure>
 ]]></content>
       <tags>
-        <tag>观点</tag>
-        <tag>生活</tag>
+        <tag>编程</tag>
+        <tag>知识</tag>
       </tags>
   </entry>
   <entry>
@@ -619,6 +606,19 @@
       </tags>
   </entry>
   <entry>
+    <title>《献给阿尔吉侬的花束》读后杂谈</title>
+    <url>/2026/11/16/%E3%80%8A%E7%8C%AE%E7%BB%99%E9%98%BF%E5%B0%94%E5%90%89%E4%BE%AC%E7%9A%84%E8%8A%B1%E6%9D%9F%E3%80%8B%E8%AF%BB%E5%90%8E%E6%9D%82%E8%B0%88/</url>
+    <content><![CDATA[<p>看完了《献给阿尔吉侬的花束》，剧情没有像我预想的那样发展，非常不错，不是一本俗套的小说。很多事情我们无法经历，所以只能想象。但一个人的想象终究受他本身约束，阅读能让我们跳出这个约束，看看别人的想象，甚至做到“过一下别人的生活”。这是我对阅读的看法，也是兴趣所在，不是对这本书的看法。我看书很难说有什么明显的写的出来的感想，但是我能感到他们在潜移默化的塑造我，让我更加健全，思想更加丰盈。可能我后来说的什么话和这本书无关，但却和这本书有关。正如白岩松所说，他已经忘了很多当时看的书的内容，但是他们都切切实实的塑造了他。</p>
+<p>重拾起看这些经典书籍原因也非常的值得说道。事实上我从没停止过看书，只不过上大学之后很难再接触到纸质书（实在是没钱），加上事情太多和压力也比较大，所以就算有什么空闲时间，我也不想和“深度”有关，因此看网络小说比较多。我得说，好的网络小说并不差，把书写的引人入胜同时有深度并不简单，但确实这样的小说比较难以找到，应该是有很多的，但是需要经过更长远意义上时间的检验（看评论区根本看不出来），花时间在找质量高的网络小说以及亲身去试错的体验并不美妙，甚至让我感到厌烦，确实有太多高度同质化的东西了。所以经典的价值就在这里体现出来了，凡是我能听到过名字的书，只要看一下简介判断一下我感不感兴趣，之后的阅读体验都不会太糟糕。而且他们大多都比网络小说短，不会出现什么看个十几万字发现后面质量越来越差的情况（。想到初中还是高中写过一篇议论文就是讨论经典和现代流行哪个更好，当时为了好写选的经典，且论点和刚刚的相似，当时我是否真的这么觉得我已经忘了，但是我现在确乎是这么想的。</p>
+<p>还有就是，网络小说太容易让人着迷了，容易看了就停不下来，我经常在期末考前或者干活的间隙看，然后就浪费大把时间，甚至有几次疯狂到熬夜看完。一些经典名著就没这个缺点（。加上我突然发现番茄小说能免费看不少的经典名著。我得说我承认看纸质书的体验和看电子书非常不同，条件差不多的情况下让我选我肯定会选前者。但后者太方便了，再加上大学生没那么多钱买优质纸质书，劣质的体验甚至不如电子书，所以能以看电子书的形式阅读经典名著，我还是很开心且愿意接受的。</p>
+<p>本来是想写个碎碎念的，但是后来发现想写的内容不算少，主题也高度集中，加上好久没发博客了，因此有了这篇简短的博客。</p>
+]]></content>
+      <tags>
+        <tag>观点</tag>
+        <tag>生活</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>一出好戏——国奖幻梦，梦碎？梦醒时分</title>
     <url>/2026/09/30/%E4%B8%80%E5%87%BA%E5%A5%BD%E6%88%8F%E2%80%94%E2%80%94%E5%9B%BD%E5%A5%96%E5%B9%BB%E6%A2%A6%EF%BC%8C%E6%A2%A6%E7%A2%8E%EF%BC%9F%E6%A2%A6%E9%86%92%E6%97%B6%E5%88%86/</url>
     <content><![CDATA[<h2 id="开场">开场<a class="headerlink" href="#%E5%BC%80%E5%9C%BA" title="标题永久链接">#</a></h2>
@@ -685,7 +685,7 @@
 <p>其实并没有否认人本身就想做的事对社会的价值，但是这部分应该涉及到了共产主义和马列比较深层次的内容了，我显然是处理不好这部分的论述的（，只能看看有没有评论区大神了。</p>
 </blockquote>
 <p>这篇文章到这里该结束了，我想说的已经说的差不多了（<s>其实标题就已经说完了</s>）。总体上来说写的很杂很乱（没错我也知道），我喜欢即兴写作，不可避免在这上面会产生一点欠缺，且本身很多内容我没有很深入的思考过，所以希望看完的读者谅解一下（磕头）。最后，还是希望带给大家一点信心的，所以分享一下这个视频——<a href="https://b23.tv/CnIcIdP">【换了人间！中国将以怎样的姿态迎接2027？【2026年终回顾】｜存档2026</a>。里面有句话我很喜欢，<strong>“后解带动先解”</strong>，大意是后面从工作里解放出来的人，推动着其他人先从工作里解放出来。和“先富带动后富”总有点遥相呼应的味呢（。我感觉很多现在的人对社会是失望的，觉得现实是残酷的，思考社会运作的方式依然是带着资本主义的上下文。但未来的社会都还说不清呢，所以我们不妨大胆想象，未来的社会，先解也是更好的人生！</p>
-<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">这是最好的时代，也是最坏的时代；这是智慧的时代，也是愚蠢的时代；这是信任的年代，也是怀疑的年代；这是光明的季节，也是黑暗的季节；这是希望的春天，也是失望的冬天；我们将拥有一切，我们将一无所有；我们直升天堂，我们直下地狱。</span><br></pre></td></tr></table></figure>
+<p><code>这是最好的时代，也是最坏的时代；这是智慧的时代，也是愚蠢的时代；这是信任的年代，也是怀疑的年代；这是光明的季节，也是黑暗的季节；这是希望的春天，也是失望的冬天；我们将拥有一切，我们将一无所有；我们直升天堂，我们直下地狱。</code></p>
 ]]></content>
       <tags>
         <tag>AI</tag>
