@@ -24,7 +24,7 @@
 - **正文划线批注**：在文章或系列章节选中文字，点击「批注」，通过 GitHub 登录后发表评论。支持跨段长选区和分享深链；回读时高亮完整选区。评论区开头的「本文有 N 条批注」可打开列表。批注使用发布仓的 [Annotations 分类](https://github.com/SpeechlessPanda/SpeechlessPanda.github.io/discussions/categories/annotations)，不混入文章底部评论或碎碎念。所选文字的摘录和评论在 GitHub 公开，新增或删除的批注在站点重新构建并上线后同步给其他访客。
 - **碎碎念每条可独立评论**：同页多条评论区用独立 iframe 直嵌 giscus `/widget`（绕过 client.js 单例），每条对应一个 Giscus discussion；登录态写入 localStorage（`giscus-session`，与官方 client.js 格式一致），iframe 回传 session 失效错误时自动清除并按未登录态重载，避免过期 session 触发 `oauth/token` 400 导致整条评论区空白；giscus.app 被广告拦截/跟踪防护屏蔽时，每条评论区常驻"在新标签页打开评论 ↗"一键出口
 - **评论邮件通知**：发布仓的 `comment-email-notify.yml` 在创建讨论或评论时通过 QQ SMTP 通知作者；编辑、删除和锁定等变更不发送新评论邮件。
-- **部署邮件通知**：`deploy-notify.yml` 在发布仓由 `push` 事件触发，每次部署落地后经 QQ SMTP 发一封结果邮件（主题 `[博客部署成功] <短sha>`）。这是 GitHub 于 2026-10-15 下线「仓库 push 原生邮件通知」后的替代方案——此前收到的 `[SpeechlessPanda.github.io] xxx: deploy: ...` 邮件来自 `github-actions[bot]<noreply@github.com>`，属该原生功能，现已不再由GitHub 发送
+- **部署邮件通知**：`deploy-notify.yml` 由源仓 `deploy-from-source.yml` 的 `notify` job 在部署流程（含 Pages 构建校验）结束后通过 `repository_dispatch` 触发，经 QQ SMTP 发一封结果邮件：成功主题 `[博客部署成功] <短sha>`，构建/校验/推送/Pages 验证任一阶段失败则主题 `[博客部署失败] <短sha>` 并附源仓运行链接。这是 GitHub 于 2026-10-15 下线「仓库 push 原生邮件通知」后的替代方案——此前收到的 `[SpeechlessPanda.github.io] xxx: deploy: ...` 邮件来自 `github-actions[bot]<noreply@github.com>`，属该原生功能，现已不再由GitHub 发送
 - **评论触发重建**：新增讨论或评论、编辑或删除批注、讨论锁定状态变化及分类迁移，均通过现有的 `rebuild-on-comment` 事件触发源仓重建，更新批注索引和评论计数。发布仓的 `SOURCE_DEPLOY_PAT` 若使用细粒度令牌，须对源仓授予 `Contents: write`；未配置时跳过自动重建，不影响邮件通知。
 
 ### 📊 统计与分析
@@ -116,7 +116,7 @@ blog/
 │   ├── deploy-from-source.yml        # push → 自动构建并部署到发布仓(设 exclude_assets="" 把 .github/workflows 一起带过去)
 │   ├── retry-pages-deploy.yml        # 发布仓 pages 部署失败时自动重跑（同步到发布仓运行，源仓里被守卫跳过）
 │   ├── comment-email-notify.yml      # Giscus 新评论邮件通知与批注变动重建（在发布仓运行）
-│   ├── deploy-notify.yml             # 发布仓 push → 部署结果邮件通知(替代已下线的 GitHub 原生 push 邮件)
+│   ├── deploy-notify.yml             # 源仓派发 repository_dispatch → 部署结果邮件通知(成功/失败都发;替代已下线的 GitHub 原生 push 邮件)
 │   └── search-engine-ping.yml        # 发布仓部署后 ping 搜索引擎(在发布仓运行)
 ├── docs/superpowers/                 # 设计文档与实现计划
 ├── fonts/                            # OG 字体（构建时下载，gitignore）
@@ -144,6 +144,7 @@ push 到 `blog-s-code` 的 `main` 分支 → GitHub Actions 自动构建 → 部
 6. 校验 Atom 条目身份及 AI 可读产物，失败即中断部署
 7. 将 README 和发布仓工作流同步到 `public/`
 8. 推送 `public/` 到发布仓并校验 GitHub Pages 构建结果
+9. `notify` job 用 `PAGES_DEPLOY_TOKEN` 向发布仓派发 `repository_dispatch`（`deploy-result`），由发布仓 `deploy-notify.yml` 按真实结果发送成功/失败邮件
 
 触发条件：`main` 分支 push、手动 `workflow_dispatch`，或发布仓派发的 `repository_dispatch`（`rebuild-on-comment`）。
 

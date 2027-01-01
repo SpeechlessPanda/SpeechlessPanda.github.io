@@ -1,6 +1,6 @@
 name: Deploy Notify
 
-# 部署结果邮件通知。
+# 部署结果邮件通知（成功/失败/取消）。
 #
 # 背景：2026-10-15 GitHub 官方下线了「仓库 push 邮件通知」功能（理由是反垃圾/防滥用，
 # 收件人从未获得同意）。此前 blog 每次部署成功后收到的那封
@@ -10,29 +10,30 @@ name: Deploy Notify
 # 官方替代建议：https://github.blog/changelog/2026-10-15-email-notifications-for-repository-push-events-have-been-retired
 #
 # 职责边界：只发部署结果通知，不参与部署本身。
-# 部署本体由源仓 deploy-from-source.yml 完成，本workflow 只被动监听结果。
+# 部署本体由源仓 deploy-from-source.yml 完成，本workflow 只被动接收结果。
 #
-# 关键约束：GitHub 的 workflow_run **只能监听与本 workflow 文件同一仓库中的运行**。
-# 「Deploy Blog From Source」跑在源仓 blog-s-code，而本文件在发布仓
-# SpeechlessPanda.github.io，跨仓监听不会产生任何事件（实测：静默不触发，
-# Actions 页面无运行记录）。因此这里监听发布仓自己的
-# 触发器选择（三次踩坑后的结论）：
-#   1. workflow_run 监听「Deploy Blog From Source」→ 跨仓，GitHub 不产生该事件，静默失败。
-#      约束：workflow_run 只能监听**同一仓库**内的 workflow 运行。
-#   2. 改监听发布仓的「pages build and deployment」（dynamic workflow，同仓合法）
-#      → 配置正确、事件也确实发生，但仍未触发。原因是 GitHub 对 workflow_run
-#      的监听有"仅追踪事件前已存在于默认分支的 workflow"约束，与本文件
-#      自身被部署同步进来的时机存在竞态，新文件在首次落地时抓不到事件。
-#   3. 最终改用 push 事件：与 search-engine-ping.yml 完全同构，同样由源仓部署
-#      推送到发布仓 main 时触发，实测可靠。部署落地 = 一次 push，语义等价。
+# 触发方式：源仓 deploy-from-source.yml 的 notify job 在整个部署（含
+# Verify Pages deployment）真正结束后，用 repository_dispatch 派发
+# event_type=deploy-result，payload 带 status / source_sha / run_url 等。
+#
+# 为什么不用 push 事件（旧方案，2027-01-01 修订）：
+#   1. push 只在部署成功推到发布仓时才发生，源仓构建失败、校验失败、推送失败
+#      都不会有 push，失败因此完全静默。
+#   2. push 发生在 Pages 构建完成之前，无法区分「推送成功」和「Pages 构建成功」，
+#      会把失败误报成成功。
+#   repository_dispatch 由源仓在工作流末尾按真实结果派发，既覆盖失败，也让
+#   「成功」邮件确实代表页面已构建上线（SMTP secrets 仍只放在发布仓）。
+#
+# 历史踩坑（保留备查）：workflow_run 只能监听同一仓库内的 workflow 运行，
+# 跨仓监听「Deploy Blog From Source」不会触发；监听发布仓自己的
+# 「pages build and deployment」也因竞态抓不到首次事件。
 #
 # 同步：由 scripts/events/sync_comment_notify_workflow.js 同步到发布仓
 # SpeechlessPanda.github.io 并在那里激活（SMTP secrets 也在发布仓）。
 
 on:
-  push:
-    branches:
-      - main
+  repository_dispatch:
+    types: [deploy-result]
   workflow_dispatch:
 
 jobs:
@@ -46,48 +47,62 @@ jobs:
       - name: Resolve deployment result
         id: result
         env:
-          # workflow_dispatch 时 github.event.workflow_run 不存在，表达式退化为空
-          CONCLUSION: ${{ github.event_name == 'workflow_dispatch' && 'success' || github.event.workflow_run.conclusion }}
-          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
-          RUN_ID: ${{ github.event.workflow_run.id }}
-          # push 场景：部署落地即推送，取推送 commit 作为发布 sha
-          PUSH_SHA: ${{ github.event_name == 'workflow_dispatch' && '' || github.sha }}
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          PAYLOAD_STATUS: ${{ github.event.client_payload.status }}
+          PAYLOAD_SOURCE_REPO: ${{ github.event.client_payload.source_repo }}
+          PAYLOAD_SOURCE_SHA: ${{ github.event.client_payload.source_sha }}
+          PAYLOAD_RUN_URL: ${{ github.event.client_payload.run_url }}
+          PAYLOAD_TRIGGER: ${{ github.event.client_payload.trigger }}
+          PAYLOAD_REF: ${{ github.event.client_payload.ref_name }}
         run: |
-          # push 事件即代表部署已成功落地（内容已推到发布仓 main），无需等 workflow_run
-          if [ "${{ github.event_name }}" = "push" ]; then
-            echo "conclusion=success" >> "$GITHUB_OUTPUT"
-            echo "status=success" >> "$GITHUB_OUTPUT"
-            echo "publish_sha=${PUSH_SHA:0:7}" >> "$GITHUB_OUTPUT"
-            echo "display_sha=${PUSH_SHA:0:7}" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          if [ -z "$CONCLUSION" ]; then
-            echo "conclusion=" >> "$GITHUB_OUTPUT"
-            echo "status=skipped" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          echo "conclusion=$CONCLUSION" >> "$GITHUB_OUTPUT"
-          if [ "$CONCLUSION" = "success" ]; then
-            echo "status=success" >> "$GITHUB_OUTPUT"
-          else
-            echo "status=failure" >> "$GITHUB_OUTPUT"
-          fi
-          # 部署成功后到发布仓取真实 commit 短 sha，比源仓 head_sha 更有意义
-          short=""
-          if [ "$CONCLUSION" = "success" ] && [ -n "$SOURCE_SHA" ]; then
-            short=$(gh api "repos/SpeechlessPanda/SpeechlessPanda.github.io/commits/main" --jq '.sha[0:7]' 2>/dev/null || echo "")
-          fi
-          echo "publish_sha=${short}" >> "$GITHUB_OUTPUT"
-          # 展示用短 sha：优先发布仓 commit，取不到时退回本次运行的源仓 commit
-          display="${short:-${GITHUB_SHA:0:7}}"
-          echo "display_sha=${display}" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
 
-      - name: Skip when no deployment result
-        if: steps.result.outputs.status == 'skipped'
-        run: echo "::notice::未获取到部署运行结果,跳过通知"
+          if [ "$EVENT_NAME" = "repository_dispatch" ]; then
+            conclusion="${PAYLOAD_STATUS:-unknown}"
+            source_sha="${PAYLOAD_SOURCE_SHA:-}"
+            source_repo="${PAYLOAD_SOURCE_REPO:-SpeechlessPanda/blog-s-code}"
+            run_url="${PAYLOAD_RUN_URL:-}"
+            trigger="${PAYLOAD_TRIGGER:-repository_dispatch}"
+            ref_name="${PAYLOAD_REF:-}"
+          else
+            # 手动触发：发一封通知用于验证 SMTP 链路，按成功处理
+            conclusion=success
+            source_sha="${GITHUB_SHA}"
+            source_repo="SpeechlessPanda/blog-s-code"
+            run_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            trigger=workflow_dispatch
+            ref_name="${GITHUB_REF_NAME}"
+          fi
+
+          if [ "$conclusion" = "success" ]; then
+            status=success
+          else
+            status=failure
+          fi
+
+          # 成功时取发布仓真实 commit 短 sha，语义比源仓 sha 更直观
+          publish_sha=""
+          if [ "$status" = "success" ]; then
+            publish_sha=$(gh api "repos/SpeechlessPanda/SpeechlessPanda.github.io/commits/main" --jq '.sha[0:7]' 2>/dev/null || true)
+          fi
+          display_sha="${publish_sha:-${source_sha:0:7}}"
+
+          {
+            echo "status=$status"
+            echo "conclusion=$conclusion"
+            echo "display_sha=$display_sha"
+            echo "source_sha=$source_sha"
+            echo "source_repo=$source_repo"
+            echo "run_url=$run_url"
+            echo "trigger=$trigger"
+            echo "ref_name=$ref_name"
+            echo "notify_run_url=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          } >> "$GITHUB_OUTPUT"
+
+          echo "[deploy-notify] status=$status conclusion=$conclusion source_sha=${source_sha:0:7} display_sha=$display_sha"
 
       - name: Validate required secrets
-        if: steps.result.outputs.status != 'skipped'
         run: |
           test -n "${{ secrets.SMTP_SERVER }}"  || (echo "Missing SMTP_SERVER"  && exit 1)
           test -n "${{ secrets.SMTP_PORT }}"    || (echo "Missing SMTP_PORT"    && exit 1)
@@ -97,7 +112,6 @@ jobs:
           test -n "${{ secrets.MAIL_TO }}"       || (echo "Missing MAIL_TO"       && exit 1)
 
       - name: Send deployment notification email
-        if: steps.result.outputs.status != 'skipped'
         uses: dawidd6/action-send-mail@v22
         with:
           server_address: ${{ secrets.SMTP_SERVER }}
@@ -110,21 +124,25 @@ jobs:
           subject: >-
             ${{ steps.result.outputs.status == 'success'
                 && format('[博客部署成功] {0}', steps.result.outputs.display_sha)
-                || format('[博客部署失败] {0}', github.ref_name) }}
+                || format('[博客部署失败] {0}', steps.result.outputs.display_sha) }}
           html_body: |
             <h2>${{ steps.result.outputs.status == 'success' && '博客部署成功' || '博客部署失败' }}</h2>
             <table cellpadding="6" style="border-collapse:collapse;font-family:monospace">
-              <tr><td><strong>结果</strong></td><td>${{ steps.result.outputs.status }}</td></tr>
+              <tr><td><strong>结果</strong></td><td>${{ steps.result.outputs.conclusion }}</td></tr>
               <tr><td><strong>发布仓</strong></td><td>SpeechlessPanda/SpeechlessPanda.github.io</td></tr>
-              <tr><td><strong>源仓</strong></td><td>SpeechlessPanda/blog-s-code</td></tr>
+              <tr><td><strong>源仓</strong></td><td>${{ steps.result.outputs.source_repo }}</td></tr>
               <tr><td><strong>发布 commit</strong></td><td>${{ steps.result.outputs.display_sha }}</td></tr>
-              <tr><td><strong>触发分支</strong></td><td>${{ github.ref_name }}</td></tr>
-              <tr><td><strong>提交</strong></td><td>${{ github.event.head_commit.message || github.sha }}</td></tr>
-              <tr><td><strong>本次运行</strong></td><td><a href="https://github.com/SpeechlessPanda/SpeechlessPanda.github.io/actions/runs/${{ github.run_id }}">#${{ github.run_id }}</a></td></tr>
+              <tr><td><strong>源 commit</strong></td><td>${{ steps.result.outputs.source_sha }}</td></tr>
+              <tr><td><strong>触发方式</strong></td><td>${{ steps.result.outputs.trigger }}</td></tr>
+              <tr><td><strong>触发分支</strong></td><td>${{ steps.result.outputs.ref_name }}</td></tr>
+              <tr><td><strong>部署运行</strong></td><td><a href="${{ steps.result.outputs.run_url }}">${{ steps.result.outputs.run_url }}</a></td></tr>
+              <tr><td><strong>通知运行</strong></td><td><a href="${{ steps.result.outputs.notify_run_url }}">${{ steps.result.outputs.notify_run_url }}</a></td></tr>
             </table>
+            ${{ steps.result.outputs.status != 'success' && '<p>部署在构建、校验、推送或 Pages 验证阶段失败，请打开上面的「部署运行」查看日志。若站点不可用，修复后重新 push 即可。</p>' || '' }}
             <p>站点：<a href="https://speechlesspanda.github.io">https://speechlesspanda.github.io</a></p>
             <hr/>
             <p style="color:#888;font-size:12px">
               这封邮件替代了 GitHub 于 2026-10-15 下线的仓库 push 原生通知邮件。<br/>
+              结果由源仓 deploy-from-source.yml 在整个部署流程结束后派发。<br/>
               Repository: ${{ github.repository }}
             </p>
