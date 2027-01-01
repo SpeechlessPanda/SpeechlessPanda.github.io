@@ -2,10 +2,10 @@
 
 > 最近看了很多的年终总结，有文章也有视频，当然我也写了我的年终总结，不同的是，我的年终总结里并没有太多和 AI 有关的内容，对明年的展望也是泛泛而谈（虽然我很喜欢那一段文字），但在大部分其他的年终终结中，毫不意外也是不可避免的，有大量 AI 相关的内容，它带来的冲击、影响和展望。在技术上来说， RSI…
 
-- Published: 2026-01-01
+- Published: 2027-01-01
 - Author: SpeechlessPanda
 - Tags: AI, 观点, 生活
-- Original page: https://speechlesspanda.github.io/2026/01/01/%E4%BB%8E%E6%88%91%E4%BB%AC%E7%9A%84%E7%94%9F%E6%B4%BB%E4%B8%AD%E6%9D%A5%EF%BC%8C%E5%88%B0%E6%88%91%E4%BB%AC%E7%9A%84%E7%94%9F%E6%B4%BB%E4%B8%AD%E5%8E%BB/index.html
+- Original page: https://speechlesspanda.github.io/2027/01/01/%E4%BB%8E%E6%88%91%E4%BB%AC%E7%9A%84%E7%94%9F%E6%B4%BB%E4%B8%AD%E6%9D%A5%EF%BC%8C%E5%88%B0%E6%88%91%E4%BB%AC%E7%9A%84%E7%94%9F%E6%B4%BB%E4%B8%AD%E5%8E%BB/index.html
 - License: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ---
